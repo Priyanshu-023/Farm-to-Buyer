@@ -16,6 +16,8 @@ const cropName = (k) => CROPS.find((c) => c.key === k)?.en || k;
 async function markPaidFromSession(session) {
   if (session.payment_status !== 'paid') return null;
   const orderId = session.metadata?.orderId;
+  // The Stripe account is shared with another project: ignore sessions that aren't Farm-to-Buyer orders.
+  if (!orderId || !/^[a-f0-9]{24}$/.test(orderId)) return null;
   const order = await Order.findOneAndUpdate(
     { _id: orderId, paymentStatus: { $ne: 'paid' } },
     {
