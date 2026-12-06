@@ -1,0 +1,46 @@
+# Render Blueprint: New > Blueprint > pick this repo. Fill the secret values in the Render dashboard.
+services:
+  - type: web
+    name: farm-to-buyer-api
+    runtime: node
+    rootDir: server
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OTP_PROVIDER
+        value: verifynow
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: MC_CUSTOMER_ID
+        sync: false
+      - key: MC_AUTH_TOKEN
+        sync: false
+      - key: MC_PASSWORD
+        sync: false
+      - key: MC_EMAIL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
+      - key: ADMIN_PHONES
+        sync: false

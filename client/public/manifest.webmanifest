@@ -1,0 +1,10 @@
+{
+  "name": "Farm-to-Buyer",
+  "short_name": "FarmToBuyer",
+  "description": "Sell fresh produce directly to nearby buyers at fair prices.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#2f6b3a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

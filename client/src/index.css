@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --font-sans: 'Hind', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --color-soil-50: #f7f3ea;
+  --color-soil-100: #efe6d2;
+  --color-soil-200: #e2d3b1;
+  --color-soil-700: #6b5533;
+  --color-soil-900: #3b2e1a;
+  --color-leaf-50: #eef6ee;
+  --color-leaf-100: #d6ead7;
+  --color-leaf-500: #3f8a4c;
+  --color-leaf-600: #2f6b3a;
+  --color-leaf-700: #255530;
+  --color-leaf-900: #163420;
+  --color-harvest-400: #f0b54f;
+  --color-harvest-500: #e8a33d;
+  --color-harvest-600: #c9851f;
+  --color-chili-500: #c8452f;
+}
+
+html,
+body {
+  background: var(--color-soil-50);
+  color: var(--color-soil-900);
+}
+
+body {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility card {
+    @apply rounded-2xl border border-soil-200 bg-white shadow-[0_1px_0_rgba(59,46,26,0.06)];
+  }
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+@utility btn-primary {
+    @apply btn bg-leaf-600 text-white hover:bg-leaf-700;
+  }
+
+@utility btn-harvest {
+    @apply btn bg-harvest-500 text-soil-900 hover:bg-harvest-400;
+  }
+
+@utility btn-ghost {
+    @apply btn border border-soil-200 bg-white text-soil-900 hover:bg-soil-100;
+  }
+
+@utility btn-danger {
+    @apply btn border border-chili-500/30 bg-white text-chili-500 hover:bg-red-50;
+  }
+
+@utility btn-lg {
+    @apply px-5 py-3.5 text-lg;
+  }
+
+@utility input {
+    @apply w-full rounded-xl border border-soil-200 bg-white px-3.5 py-3 text-base outline-none placeholder:text-soil-700/50 focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100;
+  }
+
+@utility label {
+    @apply mb-1.5 block text-sm font-semibold text-soil-700;
+  }
+
+@utility chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-soil-200 bg-white px-3 py-1.5 text-sm font-medium whitespace-nowrap;
+  }
+
+@utility chip-active {
+    @apply border-leaf-600 bg-leaf-600 text-white;
+  }
+
+@utility display-title {
+    @apply font-display tracking-tight;
+  }
+
+
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 1rem;
+}
+.crop-pin {
+  background: white;
+  border: 2px solid var(--color-leaf-600);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.me-pin {
+  background: var(--color-harvest-500);
+  border: 3px solid white;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgba(232, 163, 61, 0.35);
+}
+.furrows {
+  background-image: repeating-linear-gradient(-12deg, rgba(47, 107, 58, 0.07) 0 2px, transparent 2px 22px);
+}
